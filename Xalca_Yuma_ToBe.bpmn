@@ -1,0 +1,827 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_ToBe" targetNamespace="http://bpmn.io/schema/bpmn">
+  <error id="Error_Skan" name="Xalça zədələnməsi" errorCode="ERR_SCAN_MISMATCH" />
+  <collaboration id="Collaboration_ToBe">
+    <participant id="Participant_Musteri" name="Müştəri" processRef="Process_Musteri" />
+    <participant id="Participant_Sirket" name="Xalça Yuma Şirkəti (işçilər)" processRef="Process_Sirket" />
+    <participant id="Participant_ERP" name="ERP Sistemi" processRef="Process_ERP" />
+    <messageFlow id="MsgFlow_b_csend_to_b_ms" sourceRef="b_csend" targetRef="b_ms" />
+    <messageFlow id="MsgFlow_b_o1_to_b_s0" sourceRef="b_o1" targetRef="b_s0" />
+    <messageFlow id="MsgFlow_b_s3_to_b_cr1" sourceRef="b_s3" targetRef="b_cr1" />
+    <messageFlow id="MsgFlow_b_s6_to_b_e1" sourceRef="b_s6" targetRef="b_e1" />
+    <messageFlow id="MsgFlow_b_e3_to_b_s7" sourceRef="b_e3" targetRef="b_s7" />
+    <messageFlow id="MsgFlow_b_f1_to_b_s9" sourceRef="b_f1" targetRef="b_s9" />
+    <messageFlow id="MsgFlow_b_f3_to_b_s10" sourceRef="b_f3" targetRef="b_s10" />
+    <messageFlow id="MsgFlow_b_s11_to_b_cr2" sourceRef="b_s11" targetRef="b_cr2" />
+    <messageFlow id="MsgFlow_b_e5_to_b_cr3" sourceRef="b_e5" targetRef="b_cr3" />
+    <messageFlow id="MsgFlow_b_e8_to_b_s12" sourceRef="b_e8" targetRef="b_s12" />
+    <messageFlow id="MsgFlow_b_s8_to_b_e3b" sourceRef="b_s8" targetRef="b_e3b" />
+    <messageFlow id="MsgFlow_b_e4_to_b_cr0" sourceRef="b_e4" targetRef="b_cr0" />
+    <messageFlow id="MsgFlow_b_k1_to_b_s13" sourceRef="b_k1" targetRef="b_s13" />
+  </collaboration>
+  <process id="Process_Musteri" name="Müştəri" isExecutable="false">
+    <startEvent id="b_cs" name="Xalça yuma ehtiyacı">
+      <outgoing>Flow_b_cs_to_b_csend</outgoing>
+    </startEvent>
+    <sendTask id="b_csend" name="Zəng və ya onlayn sifariş verir">
+      <incoming>Flow_b_cs_to_b_csend</incoming>
+      <outgoing>Flow_b_csend_to_b_cr1</outgoing>
+    </sendTask>
+    <receiveTask id="b_cr1" name="Təsdiq SMS-ini alır">
+      <incoming>Flow_b_csend_to_b_cr1</incoming>
+      <outgoing>Flow_b_cr1_to_b_cr0</outgoing>
+    </receiveTask>
+    <receiveTask id="b_cr0" name="Çeki alır">
+      <incoming>Flow_b_cr1_to_b_cr0</incoming>
+      <outgoing>Flow_b_cr0_to_b_cr2</outgoing>
+    </receiveTask>
+    <receiveTask id="b_cr2" name="Hazırdır SMS-ini alır">
+      <incoming>Flow_b_cr0_to_b_cr2</incoming>
+      <outgoing>Flow_b_cr2_to_b_cr3</outgoing>
+    </receiveTask>
+    <receiveTask id="b_cr3" name="Xalçaları təhvil alır və ödəyir">
+      <incoming>Flow_b_cr2_to_b_cr3</incoming>
+      <outgoing>Flow_b_cr3_to_b_ce</outgoing>
+    </receiveTask>
+    <endEvent id="b_ce" name="Xidmət tamamlandı">
+      <incoming>Flow_b_cr3_to_b_ce</incoming>
+    </endEvent>
+    <sequenceFlow id="Flow_b_cs_to_b_csend" sourceRef="b_cs" targetRef="b_csend" />
+    <sequenceFlow id="Flow_b_csend_to_b_cr1" sourceRef="b_csend" targetRef="b_cr1" />
+    <sequenceFlow id="Flow_b_cr1_to_b_cr0" sourceRef="b_cr1" targetRef="b_cr0" />
+    <sequenceFlow id="Flow_b_cr0_to_b_cr2" sourceRef="b_cr0" targetRef="b_cr2" />
+    <sequenceFlow id="Flow_b_cr2_to_b_cr3" sourceRef="b_cr2" targetRef="b_cr3" />
+    <sequenceFlow id="Flow_b_cr3_to_b_ce" sourceRef="b_cr3" targetRef="b_ce" />
+  </process>
+  <process id="Process_Sirket" name="Xalça Yuma Şirkəti (işçilər)" isExecutable="false">
+    <laneSet id="LaneSet_Participant_Sirket">
+      <lane id="Lane_Operator" name="Operator">
+        <flowNodeRef>b_ms</flowNodeRef>
+        <flowNodeRef>b_o1</flowNodeRef>
+      </lane>
+      <lane id="Lane_Ekspeditor" name="Ekspeditor">
+        <flowNodeRef>b_e1</flowNodeRef>
+        <flowNodeRef>b_et</flowNodeRef>
+        <flowNodeRef>b_e2</flowNodeRef>
+        <flowNodeRef>b_e3</flowNodeRef>
+        <flowNodeRef>b_e3b</flowNodeRef>
+        <flowNodeRef>b_e4</flowNodeRef>
+        <flowNodeRef>b_e5</flowNodeRef>
+        <flowNodeRef>b_ei1</flowNodeRef>
+        <flowNodeRef>b_e6</flowNodeRef>
+        <flowNodeRef>b_e7</flowNodeRef>
+        <flowNodeRef>b_ei2</flowNodeRef>
+        <flowNodeRef>b_e8</flowNodeRef>
+      </lane>
+      <lane id="Lane_Fabrik" name="Fabrik işçisi">
+        <flowNodeRef>b_f1</flowNodeRef>
+        <flowNodeRef>b_f2</flowNodeRef>
+        <flowNodeRef>b_fs</flowNodeRef>
+        <flowNodeRef>b_fb</flowNodeRef>
+        <flowNodeRef>b_fu</flowNodeRef>
+        <flowNodeRef>b_ft</flowNodeRef>
+        <flowNodeRef>b_f3</flowNodeRef>
+      </lane>
+      <lane id="Lane_Kassir" name="Kassir">
+        <flowNodeRef>b_k0</flowNodeRef>
+        <flowNodeRef>b_k1</flowNodeRef>
+        <flowNodeRef>b_ke</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="b_ms" name="Sifariş sorğusu daxil oldu">
+      <outgoing>Flow_b_ms_to_b_o1</outgoing>
+      <messageEventDefinition id="b_ms_def" />
+    </startEvent>
+    <userTask id="b_o1" name="Müştərini axtarır, sifarişi ERP-də qeydə alır">
+      <incoming>Flow_b_ms_to_b_o1</incoming>
+      <outgoing>Flow_b_o1_to_b_e1</outgoing>
+    </userTask>
+    <receiveTask id="b_e1" name="Sifarişi mobil tətbiqdə alır">
+      <incoming>Flow_b_o1_to_b_e1</incoming>
+      <outgoing>Flow_b_e1_to_b_et</outgoing>
+    </receiveTask>
+    <intermediateCatchEvent id="b_et" name="Götürülmə vaxtı gəldi">
+      <incoming>Flow_b_e1_to_b_et</incoming>
+      <outgoing>Flow_b_et_to_b_e2</outgoing>
+      <timerEventDefinition id="b_et_def" />
+    </intermediateCatchEvent>
+    <manualTask id="b_e2" name="Ölçür, ləkənin şəklini çəkir">
+      <incoming>Flow_b_et_to_b_e2</incoming>
+      <outgoing>Flow_b_e2_to_b_e3</outgoing>
+    </manualTask>
+    <userTask id="b_e3" name="Növ, en və uzunluğu daxil edir">
+      <incoming>Flow_b_e2_to_b_e3</incoming>
+      <outgoing>Flow_b_e3_to_b_e3b</outgoing>
+    </userTask>
+    <userTask id="b_e3b" name="Barkod və çeki çap edir">
+      <incoming>Flow_b_e3_to_b_e3b</incoming>
+      <outgoing>Flow_b_e3b_to_b_e4</outgoing>
+    </userTask>
+    <manualTask id="b_e4" name="Barkodu yapışdırır, çeki müştəriyə verir">
+      <incoming>Flow_b_e3b_to_b_e4</incoming>
+      <outgoing>Flow_b_e4_to_b_f1</outgoing>
+    </manualTask>
+    <manualTask id="b_e5" name="Xalçaları müştəriyə təhvil verir">
+      <incoming>Flow_b_f3_to_b_e5</incoming>
+      <outgoing>Flow_b_e5_to_b_ei1</outgoing>
+    </manualTask>
+    <inclusiveGateway id="b_ei1" name="Ödəniş forması">
+      <incoming>Flow_b_e5_to_b_ei1</incoming>
+      <outgoing>Flow_b_ei1_to_b_e6</outgoing>
+      <outgoing>Flow_b_ei1_to_b_e7</outgoing>
+    </inclusiveGateway>
+    <manualTask id="b_e6" name="Nağd pulu alır">
+      <incoming>Flow_b_ei1_to_b_e6</incoming>
+      <outgoing>Flow_b_e6_to_b_ei2</outgoing>
+    </manualTask>
+    <serviceTask id="b_e7" name="POS terminalda kart ödənişini emal edir">
+      <incoming>Flow_b_ei1_to_b_e7</incoming>
+      <outgoing>Flow_b_e7_to_b_ei2</outgoing>
+    </serviceTask>
+    <inclusiveGateway id="b_ei2">
+      <incoming>Flow_b_e6_to_b_ei2</incoming>
+      <incoming>Flow_b_e7_to_b_ei2</incoming>
+      <outgoing>Flow_b_ei2_to_b_e8</outgoing>
+    </inclusiveGateway>
+    <userTask id="b_e8" name="Ödənişi ERP-də qeyd edir">
+      <incoming>Flow_b_ei2_to_b_e8</incoming>
+      <outgoing>Flow_b_e8_to_b_k0</outgoing>
+    </userTask>
+    <userTask id="b_f1" name="Barkodu skanlayıb xalçanı qəbul edir">
+      <incoming>Flow_b_e4_to_b_f1</incoming>
+      <outgoing>Flow_b_f1_to_b_f2</outgoing>
+    </userTask>
+    <task id="b_f2" name="Xalçaları növünə görə ayırır">
+      <incoming>Flow_b_f1_to_b_f2</incoming>
+      <outgoing>Flow_b_f2_to_b_fs</outgoing>
+    </task>
+    <subProcess id="b_fs" name="Fabrik istehsalat mərhələləri">
+      <incoming>Flow_b_f2_to_b_fs</incoming>
+      <outgoing>Flow_b_fs_to_b_f3</outgoing>
+      <startEvent id="i_st" name="Fabrikə qəbul edildi">
+        <outgoing>Flow_i_st_to_i_y</outgoing>
+      </startEvent>
+      <userTask id="i_y" name="Yuma mərhələsi (barkod skan)">
+        <incoming>Flow_i_st_to_i_y</incoming>
+        <incoming>Flow_i_x_to_i_y</incoming>
+        <outgoing>Flow_i_y_to_i_kn</outgoing>
+      </userTask>
+      <userTask id="i_kn" name="Keyfiyyətə nəzarət (barkod skan)">
+        <incoming>Flow_i_y_to_i_kn</incoming>
+        <outgoing>Flow_i_kn_to_i_x</outgoing>
+      </userTask>
+      <exclusiveGateway id="i_x" name="Ləkə qalıb?">
+        <incoming>Flow_i_kn_to_i_x</incoming>
+        <outgoing>Flow_i_x_to_i_d</outgoing>
+        <outgoing>Flow_i_x_to_i_y</outgoing>
+      </exclusiveGateway>
+      <manualTask id="i_d" name="Qurutma və paketləmə">
+        <incoming>Flow_i_x_to_i_d</incoming>
+        <outgoing>Flow_i_d_to_i_en</outgoing>
+      </manualTask>
+      <endEvent id="i_en" name="Anbara hazırdır">
+        <incoming>Flow_i_d_to_i_en</incoming>
+      </endEvent>
+      <sequenceFlow id="Flow_i_st_to_i_y" sourceRef="i_st" targetRef="i_y" />
+      <sequenceFlow id="Flow_i_y_to_i_kn" sourceRef="i_y" targetRef="i_kn" />
+      <sequenceFlow id="Flow_i_kn_to_i_x" sourceRef="i_kn" targetRef="i_x" />
+      <sequenceFlow id="Flow_i_x_to_i_d" name="Xeyr" sourceRef="i_x" targetRef="i_d" />
+      <sequenceFlow id="Flow_i_x_to_i_y" name="Bəli" sourceRef="i_x" targetRef="i_y" />
+      <sequenceFlow id="Flow_i_d_to_i_en" sourceRef="i_d" targetRef="i_en" />
+    </subProcess>
+    <boundaryEvent id="b_fb" name="Xalça zədələndi" attachedToRef="b_fs" cancelActivity="true">
+      <outgoing>Flow_b_fb_to_b_fu</outgoing>
+      <errorEventDefinition id="b_fb_def" errorRef="Error_Skan" />
+    </boundaryEvent>
+    <manualTask id="b_fu" name="Müştəri ilə razılaşır">
+      <incoming>Flow_b_fb_to_b_fu</incoming>
+      <outgoing>Flow_b_fu_to_b_ft</outgoing>
+    </manualTask>
+    <endEvent id="b_ft" name="Sifariş dayandırıldı">
+      <incoming>Flow_b_fu_to_b_ft</incoming>
+      <errorEventDefinition id="b_ft_def" errorRef="Error_Skan" />
+    </endEvent>
+    <userTask id="b_f3" name="Xalçanı anbara yerləşdirir, rəf kodunu skan edir">
+      <incoming>Flow_b_fs_to_b_f3</incoming>
+      <outgoing>Flow_b_f3_to_b_e5</outgoing>
+    </userTask>
+    <manualTask id="b_k0" name="Nağd pulu sayır, POS slipləri yoxlayır">
+      <incoming>Flow_b_e8_to_b_k0</incoming>
+      <outgoing>Flow_b_k0_to_b_k1</outgoing>
+    </manualTask>
+    <userTask id="b_k1" name="Hesabatı ERP ilə üzləşdirir, kassaya mədaxil edir">
+      <incoming>Flow_b_k0_to_b_k1</incoming>
+      <outgoing>Flow_b_k1_to_b_ke</outgoing>
+    </userTask>
+    <endEvent id="b_ke" name="Kassir prosesi bitdi">
+      <incoming>Flow_b_k1_to_b_ke</incoming>
+    </endEvent>
+    <sequenceFlow id="Flow_b_ms_to_b_o1" sourceRef="b_ms" targetRef="b_o1" />
+    <sequenceFlow id="Flow_b_o1_to_b_e1" sourceRef="b_o1" targetRef="b_e1" />
+    <sequenceFlow id="Flow_b_e1_to_b_et" sourceRef="b_e1" targetRef="b_et" />
+    <sequenceFlow id="Flow_b_et_to_b_e2" sourceRef="b_et" targetRef="b_e2" />
+    <sequenceFlow id="Flow_b_e2_to_b_e3" sourceRef="b_e2" targetRef="b_e3" />
+    <sequenceFlow id="Flow_b_e3_to_b_e3b" sourceRef="b_e3" targetRef="b_e3b" />
+    <sequenceFlow id="Flow_b_e3b_to_b_e4" sourceRef="b_e3b" targetRef="b_e4" />
+    <sequenceFlow id="Flow_b_e4_to_b_f1" sourceRef="b_e4" targetRef="b_f1" />
+    <sequenceFlow id="Flow_b_f1_to_b_f2" sourceRef="b_f1" targetRef="b_f2" />
+    <sequenceFlow id="Flow_b_f2_to_b_fs" sourceRef="b_f2" targetRef="b_fs" />
+    <sequenceFlow id="Flow_b_fs_to_b_f3" sourceRef="b_fs" targetRef="b_f3" />
+    <sequenceFlow id="Flow_b_fb_to_b_fu" sourceRef="b_fb" targetRef="b_fu" />
+    <sequenceFlow id="Flow_b_fu_to_b_ft" sourceRef="b_fu" targetRef="b_ft" />
+    <sequenceFlow id="Flow_b_f3_to_b_e5" sourceRef="b_f3" targetRef="b_e5" />
+    <sequenceFlow id="Flow_b_e5_to_b_ei1" sourceRef="b_e5" targetRef="b_ei1" />
+    <sequenceFlow id="Flow_b_ei1_to_b_e6" sourceRef="b_ei1" targetRef="b_e6" />
+    <sequenceFlow id="Flow_b_ei1_to_b_e7" sourceRef="b_ei1" targetRef="b_e7" />
+    <sequenceFlow id="Flow_b_e6_to_b_ei2" sourceRef="b_e6" targetRef="b_ei2" />
+    <sequenceFlow id="Flow_b_e7_to_b_ei2" sourceRef="b_e7" targetRef="b_ei2" />
+    <sequenceFlow id="Flow_b_ei2_to_b_e8" sourceRef="b_ei2" targetRef="b_e8" />
+    <sequenceFlow id="Flow_b_e8_to_b_k0" sourceRef="b_e8" targetRef="b_k0" />
+    <sequenceFlow id="Flow_b_k0_to_b_k1" sourceRef="b_k0" targetRef="b_k1" />
+    <sequenceFlow id="Flow_b_k1_to_b_ke" sourceRef="b_k1" targetRef="b_ke" />
+  </process>
+  <process id="Process_ERP" name="ERP Sistemi" isExecutable="false">
+    <startEvent id="b_s0" name="Sifariş ERP-yə daxil oldu">
+      <outgoing>Flow_b_s0_to_b_s1</outgoing>
+      <messageEventDefinition id="b_s0_def" />
+    </startEvent>
+    <serviceTask id="b_s1" name="Müştərini CRM-də yoxlayır, sifariş nömrəsi verir">
+      <incoming>Flow_b_s0_to_b_s1</incoming>
+      <outgoing>Flow_b_s1_to_b_s2</outgoing>
+    </serviceTask>
+    <parallelGateway id="b_s2">
+      <incoming>Flow_b_s1_to_b_s2</incoming>
+      <outgoing>Flow_b_s2_to_b_s3</outgoing>
+      <outgoing>Flow_b_s2_to_b_s4</outgoing>
+    </parallelGateway>
+    <sendTask id="b_s3" name="Təsdiq SMS-i göndərir">
+      <incoming>Flow_b_s2_to_b_s3</incoming>
+      <outgoing>Flow_b_s3_to_b_s5</outgoing>
+    </sendTask>
+    <businessRuleTask id="b_s4" name="Rayon və limitə görə ekspeditoru təyin edir">
+      <incoming>Flow_b_s2_to_b_s4</incoming>
+      <outgoing>Flow_b_s4_to_b_s5</outgoing>
+    </businessRuleTask>
+    <parallelGateway id="b_s5">
+      <incoming>Flow_b_s3_to_b_s5</incoming>
+      <incoming>Flow_b_s4_to_b_s5</incoming>
+      <outgoing>Flow_b_s5_to_b_s6</outgoing>
+    </parallelGateway>
+    <sendTask id="b_s6" name="İş siyahısını ekspeditorun tətbiqinə göndərir">
+      <incoming>Flow_b_s5_to_b_s6</incoming>
+      <outgoing>Flow_b_s6_to_b_s7</outgoing>
+    </sendTask>
+    <scriptTask id="b_s7" name="Kv.m və məbləği hesablayır">
+      <incoming>Flow_b_s6_to_b_s7</incoming>
+      <outgoing>Flow_b_s7_to_b_s8</outgoing>
+    </scriptTask>
+    <serviceTask id="b_s8" name="Barkod və çek yaradıb mobil printerə göndərir">
+      <incoming>Flow_b_s7_to_b_s8</incoming>
+      <outgoing>Flow_b_s8_to_b_s9</outgoing>
+    </serviceTask>
+    <scriptTask id="b_s9" name="Statusu 'Fabrikdə' edir">
+      <incoming>Flow_b_s8_to_b_s9</incoming>
+      <outgoing>Flow_b_s9_to_b_s10</outgoing>
+    </scriptTask>
+    <serviceTask id="b_s10" name="Rəf kodu və 'Hazırdır' statusu yazır">
+      <incoming>Flow_b_s9_to_b_s10</incoming>
+      <outgoing>Flow_b_s10_to_b_s11</outgoing>
+    </serviceTask>
+    <sendTask id="b_s11" name="Hazırdır SMS-i göndərir">
+      <incoming>Flow_b_s10_to_b_s11</incoming>
+      <outgoing>Flow_b_s11_to_b_s12</outgoing>
+    </sendTask>
+    <serviceTask id="b_s12" name="Ödənişi kassa siyahısına əlavə edir">
+      <incoming>Flow_b_s11_to_b_s12</incoming>
+      <outgoing>Flow_b_s12_to_b_s13</outgoing>
+    </serviceTask>
+    <receiveTask id="b_s13" name="Mədaxil əmrini alır">
+      <incoming>Flow_b_s12_to_b_s13</incoming>
+      <outgoing>Flow_b_s13_to_b_s18</outgoing>
+    </receiveTask>
+    <scriptTask id="b_s18" name="Borcu sıfırlayır, mühasibata ötürür">
+      <incoming>Flow_b_s13_to_b_s18</incoming>
+      <outgoing>Flow_b_s18_to_b_s19</outgoing>
+    </scriptTask>
+    <endEvent id="b_s19" name="Sifariş tamamlandı">
+      <incoming>Flow_b_s18_to_b_s19</incoming>
+    </endEvent>
+    <sequenceFlow id="Flow_b_s0_to_b_s1" sourceRef="b_s0" targetRef="b_s1" />
+    <sequenceFlow id="Flow_b_s1_to_b_s2" sourceRef="b_s1" targetRef="b_s2" />
+    <sequenceFlow id="Flow_b_s2_to_b_s3" sourceRef="b_s2" targetRef="b_s3" />
+    <sequenceFlow id="Flow_b_s2_to_b_s4" sourceRef="b_s2" targetRef="b_s4" />
+    <sequenceFlow id="Flow_b_s3_to_b_s5" sourceRef="b_s3" targetRef="b_s5" />
+    <sequenceFlow id="Flow_b_s4_to_b_s5" sourceRef="b_s4" targetRef="b_s5" />
+    <sequenceFlow id="Flow_b_s5_to_b_s6" sourceRef="b_s5" targetRef="b_s6" />
+    <sequenceFlow id="Flow_b_s6_to_b_s7" sourceRef="b_s6" targetRef="b_s7" />
+    <sequenceFlow id="Flow_b_s7_to_b_s8" sourceRef="b_s7" targetRef="b_s8" />
+    <sequenceFlow id="Flow_b_s8_to_b_s9" sourceRef="b_s8" targetRef="b_s9" />
+    <sequenceFlow id="Flow_b_s9_to_b_s10" sourceRef="b_s9" targetRef="b_s10" />
+    <sequenceFlow id="Flow_b_s10_to_b_s11" sourceRef="b_s10" targetRef="b_s11" />
+    <sequenceFlow id="Flow_b_s11_to_b_s12" sourceRef="b_s11" targetRef="b_s12" />
+    <sequenceFlow id="Flow_b_s12_to_b_s13" sourceRef="b_s12" targetRef="b_s13" />
+    <sequenceFlow id="Flow_b_s13_to_b_s18" sourceRef="b_s13" targetRef="b_s18" />
+    <sequenceFlow id="Flow_b_s18_to_b_s19" sourceRef="b_s18" targetRef="b_s19" />
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_ToBe">
+      <bpmndi:BPMNShape id="Participant_Musteri_di" bpmnElement="Participant_Musteri" isHorizontal="true">
+        <dc:Bounds x="40" y="30" width="4050" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_Sirket_di" bpmnElement="Participant_Sirket" isHorizontal="true">
+        <dc:Bounds x="40" y="230" width="4050" height="840" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Operator_di" bpmnElement="Lane_Operator" isHorizontal="true">
+        <dc:Bounds x="70" y="230" width="4020" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Ekspeditor_di" bpmnElement="Lane_Ekspeditor" isHorizontal="true">
+        <dc:Bounds x="70" y="380" width="4020" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Fabrik_di" bpmnElement="Lane_Fabrik" isHorizontal="true">
+        <dc:Bounds x="70" y="580" width="4020" height="340" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Kassir_di" bpmnElement="Lane_Kassir" isHorizontal="true">
+        <dc:Bounds x="70" y="920" width="4020" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_ERP_di" bpmnElement="Participant_ERP" isHorizontal="true">
+        <dc:Bounds x="40" y="1120" width="4050" height="230" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_cs_di" bpmnElement="b_cs">
+        <dc:Bounds x="150" y="87" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="135" y="126" width="65" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_csend_di" bpmnElement="b_csend">
+        <dc:Bounds x="218" y="65" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_cr1_di" bpmnElement="b_cr1">
+        <dc:Bounds x="726" y="65" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_cr0_di" bpmnElement="b_cr0">
+        <dc:Bounds x="1586" y="65" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_cr2_di" bpmnElement="b_cr2">
+        <dc:Bounds x="2846" y="65" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_cr3_di" bpmnElement="b_cr3">
+        <dc:Bounds x="2988" y="65" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_ce_di" bpmnElement="b_ce">
+        <dc:Bounds x="3137" y="87" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3122" y="126" width="65" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_ms_di" bpmnElement="b_ms">
+        <dc:Bounds x="255" y="287" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="232" y="326" width="80" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_o1_di" bpmnElement="b_o1">
+        <dc:Bounds x="360" y="265" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_e1_di" bpmnElement="b_e1">
+        <dc:Bounds x="950" y="440" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_et_di" bpmnElement="b_et">
+        <dc:Bounds x="1092" y="462" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1067" y="501" width="85" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_e2_di" bpmnElement="b_e2">
+        <dc:Bounds x="1160" y="440" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_e3_di" bpmnElement="b_e3">
+        <dc:Bounds x="1302" y="440" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_e3b_di" bpmnElement="b_e3b">
+        <dc:Bounds x="1444" y="440" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_e4_di" bpmnElement="b_e4">
+        <dc:Bounds x="1586" y="440" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_e5_di" bpmnElement="b_e5">
+        <dc:Bounds x="2988" y="440" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_ei1_di" bpmnElement="b_ei1">
+        <dc:Bounds x="3130" y="455" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3113" y="402" width="82" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_e6_di" bpmnElement="b_e6">
+        <dc:Bounds x="3212" y="385" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_e7_di" bpmnElement="b_e7">
+        <dc:Bounds x="3212" y="495" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_ei2_di" bpmnElement="b_ei2">
+        <dc:Bounds x="3354" y="455" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_e8_di" bpmnElement="b_e8">
+        <dc:Bounds x="3436" y="440" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_f1_di" bpmnElement="b_f1">
+        <dc:Bounds x="1728" y="670" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_f2_di" bpmnElement="b_f2">
+        <dc:Bounds x="1870" y="670" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_fs_di" bpmnElement="b_fs" isExpanded="true">
+        <dc:Bounds x="2012" y="615" width="660" height="190" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_fb_di" bpmnElement="b_fb">
+        <dc:Bounds x="2084" y="787" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2010" y="826" width="85" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_fu_di" bpmnElement="b_fu">
+        <dc:Bounds x="2132" y="825" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_ft_di" bpmnElement="b_ft">
+        <dc:Bounds x="2287" y="847" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2328" y="857" width="99" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_f3_di" bpmnElement="b_f3">
+        <dc:Bounds x="2704" y="670" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_k0_di" bpmnElement="b_k0">
+        <dc:Bounds x="3578" y="955" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_k1_di" bpmnElement="b_k1">
+        <dc:Bounds x="3720" y="955" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_ke_di" bpmnElement="b_ke">
+        <dc:Bounds x="3899" y="977" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3878" y="1016" width="77" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_s0_di" bpmnElement="b_s0">
+        <dc:Bounds x="397" y="1217" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="375" y="1256" width="79" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_s1_di" bpmnElement="b_s1">
+        <dc:Bounds x="502" y="1195" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_s2_di" bpmnElement="b_s2">
+        <dc:Bounds x="644" y="1210" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_s3_di" bpmnElement="b_s3">
+        <dc:Bounds x="726" y="1140" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_s4_di" bpmnElement="b_s4">
+        <dc:Bounds x="726" y="1250" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_s5_di" bpmnElement="b_s5">
+        <dc:Bounds x="868" y="1210" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_s6_di" bpmnElement="b_s6">
+        <dc:Bounds x="950" y="1195" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_s7_di" bpmnElement="b_s7">
+        <dc:Bounds x="1302" y="1195" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_s8_di" bpmnElement="b_s8">
+        <dc:Bounds x="1444" y="1195" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_s9_di" bpmnElement="b_s9">
+        <dc:Bounds x="1728" y="1195" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_s10_di" bpmnElement="b_s10">
+        <dc:Bounds x="2704" y="1195" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_s11_di" bpmnElement="b_s11">
+        <dc:Bounds x="2846" y="1195" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_s12_di" bpmnElement="b_s12">
+        <dc:Bounds x="3436" y="1195" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_s13_di" bpmnElement="b_s13">
+        <dc:Bounds x="3720" y="1195" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_s18_di" bpmnElement="b_s18">
+        <dc:Bounds x="3862" y="1195" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="b_s19_di" bpmnElement="b_s19">
+        <dc:Bounds x="4004" y="1217" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3989" y="1256" width="65" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="i_st_di" bpmnElement="i_st">
+        <dc:Bounds x="2039" y="702" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2019" y="741" width="74" height="29" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="i_y_di" bpmnElement="i_y">
+        <dc:Bounds x="2102" y="685" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="i_kn_di" bpmnElement="i_kn">
+        <dc:Bounds x="2237" y="685" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="i_x_di" bpmnElement="i_x" isMarkerVisible="true">
+        <dc:Bounds x="2372" y="695" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2364" y="748" width="64" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="i_d_di" bpmnElement="i_d">
+        <dc:Bounds x="2462" y="685" width="100" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="i_en_di" bpmnElement="i_en">
+        <dc:Bounds x="2597" y="702" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2573" y="741" width="83" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_b_cs_to_b_csend_di" bpmnElement="Flow_b_cs_to_b_csend">
+        <di:waypoint x="186" y="105" />
+        <di:waypoint x="218" y="105" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_csend_to_b_cr1_di" bpmnElement="Flow_b_csend_to_b_cr1">
+        <di:waypoint x="328" y="105" />
+        <di:waypoint x="726" y="105" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_cr1_to_b_cr0_di" bpmnElement="Flow_b_cr1_to_b_cr0">
+        <di:waypoint x="836" y="105" />
+        <di:waypoint x="1586" y="105" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_cr0_to_b_cr2_di" bpmnElement="Flow_b_cr0_to_b_cr2">
+        <di:waypoint x="1696" y="105" />
+        <di:waypoint x="2846" y="105" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_cr2_to_b_cr3_di" bpmnElement="Flow_b_cr2_to_b_cr3">
+        <di:waypoint x="2956" y="105" />
+        <di:waypoint x="2988" y="105" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_cr3_to_b_ce_di" bpmnElement="Flow_b_cr3_to_b_ce">
+        <di:waypoint x="3098" y="105" />
+        <di:waypoint x="3137" y="105" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_ms_to_b_o1_di" bpmnElement="Flow_b_ms_to_b_o1">
+        <di:waypoint x="291" y="305" />
+        <di:waypoint x="360" y="305" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_o1_to_b_e1_di" bpmnElement="Flow_b_o1_to_b_e1">
+        <di:waypoint x="470" y="305" />
+        <di:waypoint x="1005" y="305" />
+        <di:waypoint x="1005" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_e1_to_b_et_di" bpmnElement="Flow_b_e1_to_b_et">
+        <di:waypoint x="1060" y="480" />
+        <di:waypoint x="1092" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_et_to_b_e2_di" bpmnElement="Flow_b_et_to_b_e2">
+        <di:waypoint x="1128" y="480" />
+        <di:waypoint x="1160" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_e2_to_b_e3_di" bpmnElement="Flow_b_e2_to_b_e3">
+        <di:waypoint x="1270" y="480" />
+        <di:waypoint x="1302" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_e3_to_b_e3b_di" bpmnElement="Flow_b_e3_to_b_e3b">
+        <di:waypoint x="1412" y="480" />
+        <di:waypoint x="1444" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_e3b_to_b_e4_di" bpmnElement="Flow_b_e3b_to_b_e4">
+        <di:waypoint x="1554" y="480" />
+        <di:waypoint x="1586" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_e4_to_b_f1_di" bpmnElement="Flow_b_e4_to_b_f1">
+        <di:waypoint x="1696" y="480" />
+        <di:waypoint x="1783" y="480" />
+        <di:waypoint x="1783" y="670" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_f1_to_b_f2_di" bpmnElement="Flow_b_f1_to_b_f2">
+        <di:waypoint x="1838" y="710" />
+        <di:waypoint x="1870" y="710" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_f2_to_b_fs_di" bpmnElement="Flow_b_f2_to_b_fs">
+        <di:waypoint x="1980" y="710" />
+        <di:waypoint x="2012" y="710" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_fs_to_b_f3_di" bpmnElement="Flow_b_fs_to_b_f3">
+        <di:waypoint x="2672" y="710" />
+        <di:waypoint x="2704" y="710" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_fb_to_b_fu_di" bpmnElement="Flow_b_fb_to_b_fu">
+        <di:waypoint x="2102" y="823" />
+        <di:waypoint x="2102" y="865" />
+        <di:waypoint x="2132" y="865" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_fu_to_b_ft_di" bpmnElement="Flow_b_fu_to_b_ft">
+        <di:waypoint x="2242" y="865" />
+        <di:waypoint x="2287" y="865" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_f3_to_b_e5_di" bpmnElement="Flow_b_f3_to_b_e5">
+        <di:waypoint x="2814" y="710" />
+        <di:waypoint x="2973" y="710" />
+        <di:waypoint x="2973" y="480" />
+        <di:waypoint x="2988" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_e5_to_b_ei1_di" bpmnElement="Flow_b_e5_to_b_ei1">
+        <di:waypoint x="3098" y="480" />
+        <di:waypoint x="3130" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_ei1_to_b_e6_di" bpmnElement="Flow_b_ei1_to_b_e6">
+        <di:waypoint x="3155" y="455" />
+        <di:waypoint x="3155" y="425" />
+        <di:waypoint x="3212" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_ei1_to_b_e7_di" bpmnElement="Flow_b_ei1_to_b_e7">
+        <di:waypoint x="3155" y="505" />
+        <di:waypoint x="3155" y="535" />
+        <di:waypoint x="3212" y="535" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_e6_to_b_ei2_di" bpmnElement="Flow_b_e6_to_b_ei2">
+        <di:waypoint x="3322" y="425" />
+        <di:waypoint x="3379" y="425" />
+        <di:waypoint x="3379" y="455" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_e7_to_b_ei2_di" bpmnElement="Flow_b_e7_to_b_ei2">
+        <di:waypoint x="3322" y="535" />
+        <di:waypoint x="3379" y="535" />
+        <di:waypoint x="3379" y="505" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_ei2_to_b_e8_di" bpmnElement="Flow_b_ei2_to_b_e8">
+        <di:waypoint x="3404" y="480" />
+        <di:waypoint x="3436" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_e8_to_b_k0_di" bpmnElement="Flow_b_e8_to_b_k0">
+        <di:waypoint x="3546" y="480" />
+        <di:waypoint x="3633" y="480" />
+        <di:waypoint x="3633" y="955" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_k0_to_b_k1_di" bpmnElement="Flow_b_k0_to_b_k1">
+        <di:waypoint x="3688" y="995" />
+        <di:waypoint x="3720" y="995" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_k1_to_b_ke_di" bpmnElement="Flow_b_k1_to_b_ke">
+        <di:waypoint x="3830" y="995" />
+        <di:waypoint x="3899" y="995" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_i_st_to_i_y_di" bpmnElement="Flow_i_st_to_i_y">
+        <di:waypoint x="2075" y="720" />
+        <di:waypoint x="2102" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_i_y_to_i_kn_di" bpmnElement="Flow_i_y_to_i_kn">
+        <di:waypoint x="2202" y="720" />
+        <di:waypoint x="2237" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_i_kn_to_i_x_di" bpmnElement="Flow_i_kn_to_i_x">
+        <di:waypoint x="2337" y="720" />
+        <di:waypoint x="2372" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_i_x_to_i_d_di" bpmnElement="Flow_i_x_to_i_d">
+        <di:waypoint x="2422" y="720" />
+        <di:waypoint x="2462" y="720" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2425" y="704" width="30" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_i_x_to_i_y_di" bpmnElement="Flow_i_x_to_i_y">
+        <di:waypoint x="2397" y="695" />
+        <di:waypoint x="2397" y="673" />
+        <di:waypoint x="2152" y="673" />
+        <di:waypoint x="2152" y="685" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2401" y="677" width="26" height="15" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_i_d_to_i_en_di" bpmnElement="Flow_i_d_to_i_en">
+        <di:waypoint x="2562" y="720" />
+        <di:waypoint x="2597" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_s0_to_b_s1_di" bpmnElement="Flow_b_s0_to_b_s1">
+        <di:waypoint x="433" y="1235" />
+        <di:waypoint x="502" y="1235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_s1_to_b_s2_di" bpmnElement="Flow_b_s1_to_b_s2">
+        <di:waypoint x="612" y="1235" />
+        <di:waypoint x="644" y="1235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_s2_to_b_s3_di" bpmnElement="Flow_b_s2_to_b_s3">
+        <di:waypoint x="669" y="1210" />
+        <di:waypoint x="669" y="1180" />
+        <di:waypoint x="726" y="1180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_s2_to_b_s4_di" bpmnElement="Flow_b_s2_to_b_s4">
+        <di:waypoint x="669" y="1260" />
+        <di:waypoint x="669" y="1290" />
+        <di:waypoint x="726" y="1290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_s3_to_b_s5_di" bpmnElement="Flow_b_s3_to_b_s5">
+        <di:waypoint x="836" y="1180" />
+        <di:waypoint x="893" y="1180" />
+        <di:waypoint x="893" y="1210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_s4_to_b_s5_di" bpmnElement="Flow_b_s4_to_b_s5">
+        <di:waypoint x="836" y="1290" />
+        <di:waypoint x="893" y="1290" />
+        <di:waypoint x="893" y="1260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_s5_to_b_s6_di" bpmnElement="Flow_b_s5_to_b_s6">
+        <di:waypoint x="918" y="1235" />
+        <di:waypoint x="950" y="1235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_s6_to_b_s7_di" bpmnElement="Flow_b_s6_to_b_s7">
+        <di:waypoint x="1060" y="1235" />
+        <di:waypoint x="1302" y="1235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_s7_to_b_s8_di" bpmnElement="Flow_b_s7_to_b_s8">
+        <di:waypoint x="1412" y="1235" />
+        <di:waypoint x="1444" y="1235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_s8_to_b_s9_di" bpmnElement="Flow_b_s8_to_b_s9">
+        <di:waypoint x="1554" y="1235" />
+        <di:waypoint x="1728" y="1235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_s9_to_b_s10_di" bpmnElement="Flow_b_s9_to_b_s10">
+        <di:waypoint x="1838" y="1235" />
+        <di:waypoint x="2704" y="1235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_s10_to_b_s11_di" bpmnElement="Flow_b_s10_to_b_s11">
+        <di:waypoint x="2814" y="1235" />
+        <di:waypoint x="2846" y="1235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_s11_to_b_s12_di" bpmnElement="Flow_b_s11_to_b_s12">
+        <di:waypoint x="2956" y="1235" />
+        <di:waypoint x="3436" y="1235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_s12_to_b_s13_di" bpmnElement="Flow_b_s12_to_b_s13">
+        <di:waypoint x="3546" y="1235" />
+        <di:waypoint x="3720" y="1235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_s13_to_b_s18_di" bpmnElement="Flow_b_s13_to_b_s18">
+        <di:waypoint x="3830" y="1235" />
+        <di:waypoint x="3862" y="1235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_b_s18_to_b_s19_di" bpmnElement="Flow_b_s18_to_b_s19">
+        <di:waypoint x="3972" y="1235" />
+        <di:waypoint x="4004" y="1235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MsgFlow_b_csend_to_b_ms_di" bpmnElement="MsgFlow_b_csend_to_b_ms">
+        <di:waypoint x="273" y="145" />
+        <di:waypoint x="273" y="287" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MsgFlow_b_o1_to_b_s0_di" bpmnElement="MsgFlow_b_o1_to_b_s0">
+        <di:waypoint x="415" y="345" />
+        <di:waypoint x="415" y="1217" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MsgFlow_b_s3_to_b_cr1_di" bpmnElement="MsgFlow_b_s3_to_b_cr1">
+        <di:waypoint x="781" y="1140" />
+        <di:waypoint x="781" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MsgFlow_b_s6_to_b_e1_di" bpmnElement="MsgFlow_b_s6_to_b_e1">
+        <di:waypoint x="1005" y="1195" />
+        <di:waypoint x="1005" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MsgFlow_b_e3_to_b_s7_di" bpmnElement="MsgFlow_b_e3_to_b_s7">
+        <di:waypoint x="1357" y="520" />
+        <di:waypoint x="1357" y="1195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MsgFlow_b_f1_to_b_s9_di" bpmnElement="MsgFlow_b_f1_to_b_s9">
+        <di:waypoint x="1783" y="750" />
+        <di:waypoint x="1783" y="1195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MsgFlow_b_f3_to_b_s10_di" bpmnElement="MsgFlow_b_f3_to_b_s10">
+        <di:waypoint x="2759" y="750" />
+        <di:waypoint x="2759" y="1195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MsgFlow_b_s11_to_b_cr2_di" bpmnElement="MsgFlow_b_s11_to_b_cr2">
+        <di:waypoint x="2901" y="1195" />
+        <di:waypoint x="2901" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MsgFlow_b_e5_to_b_cr3_di" bpmnElement="MsgFlow_b_e5_to_b_cr3">
+        <di:waypoint x="3043" y="440" />
+        <di:waypoint x="3043" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MsgFlow_b_e8_to_b_s12_di" bpmnElement="MsgFlow_b_e8_to_b_s12">
+        <di:waypoint x="3491" y="520" />
+        <di:waypoint x="3491" y="1195" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MsgFlow_b_s8_to_b_e3b_di" bpmnElement="MsgFlow_b_s8_to_b_e3b">
+        <di:waypoint x="1499" y="1195" />
+        <di:waypoint x="1499" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MsgFlow_b_e4_to_b_cr0_di" bpmnElement="MsgFlow_b_e4_to_b_cr0">
+        <di:waypoint x="1641" y="440" />
+        <di:waypoint x="1641" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MsgFlow_b_k1_to_b_s13_di" bpmnElement="MsgFlow_b_k1_to_b_s13">
+        <di:waypoint x="3775" y="1035" />
+        <di:waypoint x="3775" y="1195" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>
